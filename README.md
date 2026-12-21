@@ -104,11 +104,12 @@ The MQ-2 cannot reliably tell gases apart, and readings vary with temperature an
 - `Project report/PROJECT_DETAILS.md`: final project report
 
 ## Team
-1. [Yashwanth S](https://github.com/yashwanth0510)
-2. Yatindra.P.U
-3. [Sai Shravan](https://github.com/saishravan0011-cmyk)
-4. [Radhakrishnan S](https://github.com/RadhaKrishnan-30)
-5. Rithish.S
+1. [Yashwanth.S](https://github.com)
+2. [Yatindra.P.U](https://github.com/yatindra447-commits)
+3. [R.Je.Sai Shravan](https://github.com)
+4. [Radhakrishnan.S](https://github.com)
+5. [Rithish.S](https://github.com/rithishh12)
+
 
 ## License
 This project is released under the MIT License.

@@ -99,9 +99,9 @@ To change sensitivity, edit `if (value > 400)`. A lower number triggers the alar
 The MQ-2 cannot reliably tell gases apart, and readings vary with temperature and humidity. Possible additions are calibration, SMS or mobile alerts, an exhaust fan and gas shut-off control.
 
 ## Repository contents
-- [Coding/Gas_Level_Detector.ino](Coding/Gas_Level_Detector.ino): Arduino sketch
-- [Presentation/Gas_Leakage_Detector_Presentation.pdf](Presentation/Gas_Leakage_Detector_Presentation.pdf): presentation slides
-- [Project report/PROJECT_DETAILS.md](Project%20report/PROJECT_DETAILS.md): final project report
+- [Coding](Coding/Gas_Level_Detector.ino)
+- [Presentation.pdf](Presentation/Gas_Leakage_Detector_Presentation.pdf)
+- [Project report](Project%20report/PROJECT_DETAILS.md): final project report
 
 ## Team
 1. [Yashwanth.S](https://github.com)

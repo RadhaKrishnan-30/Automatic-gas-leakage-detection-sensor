@@ -2,12 +2,11 @@
 **Final Project Report | Fusion Hackathon**
 
 ## Team members
-1. Yashwanth.S
+1. [Yashwanth.S](https://github.com)
 2. Yatindra.P.U
-3. R.Je.Sai Shravan
-4. Radhakrishnan.S
+3. [R.Je.Sai Shravan](https://github.com)
+4. [Radhakrishnan.S](https://github.com)
 5. Rithish.S
-
 ## Abstract
 This project is a low-cost gas leakage detector built with an Arduino UNO and an MQ-2 sensor. It monitors the sensor continuously, shows the reading on a 16x2 I2C LCD, and turns on a red LED and a buzzer when the reading crosses a set threshold.
 

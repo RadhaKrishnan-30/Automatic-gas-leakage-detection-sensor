@@ -50,7 +50,7 @@ The included sketch is an exact demo model . Its assumptions are an Arduino-comp
 - Radha Krishnan
 - Rithish
 - Sai Shravan
-- Yashwant
+- Yashwanth
 - Yatindra
 
 ## Event

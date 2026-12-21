@@ -1,4 +1,4 @@
-# Automatic Gas Detector
+# Automatic Gas Leakage and Detection sensor
 
 A gas leakage detection and alarm prototype built for the **Fusion Hackathon** using an Arduino UNO and an MQ-2 sensor.
 

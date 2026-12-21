@@ -101,7 +101,7 @@ The MQ-2 cannot reliably tell gases apart, and readings vary with temperature an
 ## Repository contents
 - [Coding](Coding/Gas_Level_Detector.ino)
 - [Presentation.pdf](Presentation/Gas_Leakage_Detector_Presentation.pdf)
-- [Project report](Project%20report/PROJECT_DETAILS.md): final project report
+- [Project report](Project%20report/PROJECT_DETAILS.md)
 
 ## Team
 1. [Yashwanth.S](https://github.com)

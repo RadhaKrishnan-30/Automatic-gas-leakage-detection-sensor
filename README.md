@@ -1,66 +1,114 @@
-# Automatic-gas-detector
-An automatic gas leakage detection system developed for Fusion Hackathon. The project detects gas leakage and triggers an alert to improve safety and prevent gas-related accidents. Built through teamwork and innovation by our Five-member team. 🔥
 # Automatic Gas Detector
 
-**Fusion Hackathon project**
+A gas leakage detection and alarm prototype built for the **Fusion Hackathon** using an Arduino UNO and an MQ-2 sensor.
 
-**Team:** Radha Krishnan, Rithish, Sai Shravan, Yashwant, and Yatindra
+> **Safety notice:** This is an educational prototype, not a certified life-safety device.
 
-## Overview
+## Table of contents
+- [Problem](#problem)
+- [Features](#features)
+- [Hardware](#hardware)
+- [Wiring](#wiring)
+- [How it works](#how-it-works)
+- [Quick start](#quick-start)
+- [Testing](#testing)
+- [Troubleshooting](#troubleshooting)
+- [Applications](#applications)
+- [Limitations and future scope](#limitations-and-future-scope)
+- [Repository contents](#repository-contents)
+- [Team](#team)
 
-Automatic Gas Detector is an educational prototype designed to detect combustible gas and provide a local warning. The project was presented at the Fusion Hackathon.
+## Problem
+Gas leaks (LPG, smoke, methane) can cause fires, explosions and health risks, especially when noticed late. Commercial detectors can be costly for students and small setups.
 
-> **Safety notice:** This repository describes an educational prototype, not a certified life-safety device. Do not rely on it to protect people or property, or use it as a replacement for certified gas alarms, ventilation, inspection, or emergency procedures. Sensor readings depend on calibration, the environment, gas type, and hardware.
+**Goal:** a low-cost system that monitors continuously, shows the reading and warns people instantly.
 
-## How it works
-
-1. A gas sensor samples the surrounding air.
-2. The controller reads the sensor output.
-3. When the reading exceeds the configured threshold, the prototype activates its warning output.
-4. The warning remains active while the reading is above the threshold.
-
-## Repository contents
-
-- `Coding/Gas_Level_Detector.ino` — This is the actual Arduino sketch file that runs on the microcontroller to read the gas sensor.
-- `Presentation/Gas_Leakage_Detector_Presentation.pdf` — Holds the exported PDF presentation slides summarizing the project, hardware setup, and results
-- `docs/PROJECT_DETAILS.md` — Project Final report
+## Features
+- Continuous monitoring with the MQ-2 sensor
+- Live reading on a 16x2 I2C LCD
+- Red LED and buzzer alarm
+- Serial Monitor output for checking readings
+- Adjustable alarm threshold
 
 ## Hardware
+| Component | Purpose |
+|---|---|
+| Arduino UNO | Main controller |
+| MQ-2 module | Gas and smoke sensor |
+| 16x2 I2C LCD | Shows reading and status |
+| Red LED + 220 Ω resistor | Visual warning |
+| Active buzzer | Audible alarm |
+| Breadboard and jumper wires | Connections |
 
-The team reported using these components for the demo:
+## Wiring
+| Arduino UNO | Connects to |
+|---|---|
+| 5V | MQ-2 VCC, LCD VCC |
+| GND | MQ-2, LCD, buzzer (−), LED cathode |
+| A0 | MQ-2 AO |
+| D8 | LED anode (through 220 Ω) |
+| D9 | Buzzer (+) |
+| A4 | LCD SDA |
+| A5 | LCD SCL |
 
-- Breadboard and jumper wires
-- MQ-2 gas sensor module
-- 16×2 I²C LCD
-- Red LED with a 220 Ω current-limiting resistor
-- Active buzzer
+Check the labels on your modules before powering on.
 
-The included sketch is an exact demo model . Its assumptions are an Arduino-compatible board, an analog-output gas sensor module, an active buzzer, and an LED with a suitable current-limiting resistor. The sketch may not include support for every component used in the demo.
+## How it works
+```mermaid
+flowchart TD
+    A[Start: show Initializing] --> B[Read MQ-2 on A0]
+    B --> C[Show value on LCD and Serial Monitor]
+    C --> D{Value above 400?}
+    D -- Yes --> E[LED and buzzer ON: GAS DETECTED!]
+    D -- No --> F[LED and buzzer OFF: Normal]
+    E --> G[Wait 500 ms]
+    F --> G
+    G --> B
+```
+The value is a raw analog reading (0 to 1023), not ppm.
 
 ## Quick start
+1. Clone or download this repository.
+2. Open `Coding/Gas_Level_Detector.ino` in the Arduino IDE.
+3. Install the `LiquidCrystal_I2C` library from the Library Manager.
+4. Select **Arduino UNO** and the correct port.
+5. Upload, then open the Serial Monitor at **9600 baud**.
 
-1. Open `code/gas_detector.ino` in the Arduino IDE.
-2. Select the correct board and port.
-3. Confirm and update the pin assignments and threshold for your hardware.
-4. Upload the sketch.
-5. Test only in a controlled, safe environment, following the sensor manufacturer's instructions.
+To change sensitivity, edit `if (value > 400)`. A lower number triggers the alarm sooner.
+
+## Testing
+1. Let the sensor warm up for a few minutes.
+2. Note the normal reading in clean air and keep the threshold comfortably above it.
+3. Test only in a safe, ventilated place with no open flame, following the sensor maker's instructions.
+
+## Troubleshooting
+| Problem | What to check |
+|---|---|
+| LCD is blank | Contrast knob, wiring, I2C address (`0x27` or `0x3F`) |
+| Alarm always on | Sensor warm-up and threshold value |
+| No buzzer sound | Buzzer polarity and pin D9 |
+| LED does not light | LED direction and resistor connection |
+
+## Applications
+- Kitchens and LPG cylinder storage areas
+- Laboratories and small workshops
+- Smoke and leak monitoring in homes
+- Learning sensor and LCD interfacing
+
+## Limitations and future scope
+The MQ-2 cannot reliably tell gases apart, and readings vary with temperature and humidity. Possible additions are calibration, SMS or mobile alerts, an exhaust fan and gas shut-off control.
+
+## Repository contents
+- `Coding/Gas_Level_Detector.ino`: Arduino sketch
+- `Presentation/Gas_Leakage_Detector_Presentation.pdf`: presentation slides
+- `docs/PROJECT_DETAILS.md`: final project report
 
 ## Team
-
-- Radha Krishnan
-- Rithish
-- Sai Shravan
-- Yashwanth
-- Yatindra
-
-## Event
-
-Fusion Hackathon
-
-## Project status
-
-The team reports that the prototype worked at the event. The code in this repository is a starter example and matches the exact demo build.
+1. Yashwanth.S
+2. Yatindra.P.U
+3. R.Je.Sai Shravan
+4. Radhakrishnan.S
+5. Rithish.S
 
 ## License
-
 This project is released under the MIT License.

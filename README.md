@@ -21,9 +21,9 @@ Automatic Gas Detector is an educational prototype designed to detect combustibl
 
 ## Repository contents
 
-- `code/gas_detector.ino` — example Arduino sketch for an analog gas sensor, buzzer, and LED.
-- `docs/BUILD_AND_TEST.md` — setup, calibration, and test notes.
-- `docs/PROJECT_DETAILS.md` — project summary and team information.
+- `Coding/Gas_Level_Detector.ino` — This is the actual Arduino sketch file that runs on the microcontroller to read the gas sensor.
+- `Presentation/Gas_Leakage_Detector_Presentation.pdf` — Holds the exported PDF presentation slides summarizing the project, hardware setup, and results
+- `docs/PROJECT_DETAILS.md` — Project Final report
 
 ## Hardware
 

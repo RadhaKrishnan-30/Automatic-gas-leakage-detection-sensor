@@ -104,7 +104,7 @@ The MQ-2 cannot reliably tell gases apart, and readings vary with temperature an
 - `Project report/PROJECT_DETAILS.md`: final project report
 
 ## Team
-1. Yashwanth.S
+1. [Yashwanth S](https://github.com/yashwanth0510)
 2. Yatindra.P.U
 3. R.Je.Sai Shravan
 4. Radhakrishnan.S
